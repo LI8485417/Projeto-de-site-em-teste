@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Over</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        h1 { color: #d9534f; font-size: 40px; margin: 0; }
+        p { font-size: 18px; color: #ccc; margin: 10px 0 30px 0; }
+        
+        .btn-reiniciar {
+            background-color: #ff69b4; /* Rosa combinando com a cobrinha */
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: background 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-reiniciar:active {
+            background-color: #ff1493;
+            transform: scale(0.98);
+        }
+
+        #timer { font-size: 16px; color: #888; }
+        span { font-weight: bold; color: #ff69b4; }
+    </style>
+</head>
+<body>
+
+    <h1>FIM DE JOGO</h1>
+    <p>Sua cobrinha bateu!</p>
+
+    <!-- Botão para iniciar o jogo novamente direto -->
+    <button class="btn-reiniciar" onclick="jogarNovamente()">Jogar Novamente</button>
+
+    <!-- Se não clicar, volta sozinho em 5 segundos -->
+    <div id="timer">Reiniciando para a tela inicial em <span id="segundos">5</span>...</div>
+
+    <script>
+        // Aponta para "game.html" que é o nome do seu arquivo!
+        function jogarNovamente() {
+            window.location.href = "game.html";
+        }
+
+        let tempo = 5;
+        const campoSegundos = document.getElementById("segundos");
+
+        // Conta de 5 até 0 e depois volta para o index.html
+        const contagem = setInterval(function() {
+            tempo--;
+            campoSegundos.innerText = tempo;
+
+            if (tempo <= 0) {
+                clearInterval(contagem);
+                window.location.href = "index.html"; 
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
